@@ -4,7 +4,7 @@
 # PLEASE DO NOT EDIT IT DIRECTLY.
 #
 
-FROM alpine:3.23
+FROM alpine:3.25
 
 # ensure local python is preferred over distribution python
 ENV PATH /usr/local/bin:$PATH
@@ -15,7 +15,7 @@ ENV PATH /usr/local/bin:$PATH
 # last attempted removal of LANG broke many users:
 # https://github.com/docker-library/python/pull/570
 # embedded interpreter reproducer (fails with UnicodeEncodeError without LANG on 3.14 and earlier, needs a non-slim Debian variant for gcc):
-# docker run --rm --env LANG= python:3.16-rc sh -c 'printf "#include <Python.h>\nint main(){Py_Initialize();PyRun_SimpleString(\"print(chr(252),flush=True)\");}" | gcc -x c - $(python3-config --embed --cflags --ldflags) && ./a.out'
+# docker run --rm --env LANG= python:3.14 sh -c 'printf "#include <Python.h>\nint main(){Py_Initialize();PyRun_SimpleString(\"print(chr(252),flush=True)\");}" | gcc -x c - $(python3-config --embed --cflags --ldflags) && ./a.out'
 ENV LANG C.UTF-8
 
 # runtime dependencies
@@ -25,8 +25,8 @@ RUN set -eux; \
 		tzdata \
 	;
 
-ENV PYTHON_VERSION 3.16.0a1
-ENV PYTHON_SHA256 dcaa9029436b723e33412c68ca17f0130be73058e47a3a7c049cb8cdf6034ee9
+ENV PYTHON_VERSION 3.14.10
+ENV PYTHON_SHA256 de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032
 
 RUN set -eux; \
 	\
@@ -45,7 +45,6 @@ RUN set -eux; \
 		libtirpc-dev \
 		linux-headers \
 		make \
-		mpdecimal-dev \
 		ncurses-dev \
 		openssl-dev \
 		pax-utils \
